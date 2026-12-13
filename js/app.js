@@ -9,13 +9,31 @@ function renderHistory(){
 function press(key){
   const n=Number(entry);
   if(key==='AC'){ entry='0'; left=null; op=''; replace=true; $('equation').textContent='Ready'; }
-  else if(/^[0-9.]$/.test(key)){
-    if(replace){entry='0';replace=false;}
-    if(key==='.' && entry.includes('.')) return;
-    if(entry.length<15) entry=entry==='0' && key!=='.' ? key : entry+key;
-  } else if(key==='⌫'){entry=entry.slice(0,-1).replace(/^-$|^$/,'0');replace=false;}
-  else if(key==='±'||key==='%'){entry=String(key==='±'?-n:n/100);replace=false;}
-  else {
+  else if (/^[0-9.]$/.test(key)) {
+    if (replace || entry.includes('e')) {
+      entry = '0';
+      replace = false;
+      if (!op) $('equation').textContent = 'Ready';
+    }
+    if (key === '.' && entry.includes('.')) return;
+    if (entry.length < 15) {
+      if (key !== '.' && /^-?0$/.test(entry)) entry = entry.slice(0, -1);
+      entry += key;
+    }
+  } else if (key === '⌫') {
+    // Treat exponential results as a single value. A partial exponent is invalid.
+    entry = entry.includes('e') || (replace && op) ? '0' : entry.slice(0, -1);
+    if (entry === '' || entry === '-') entry = '0';
+    replace = false;
+  } else if (key === '±') {
+    // Keep the typed decimal point and trailing zeros until the next calculation.
+    if (replace && op) entry = '0';
+    entry = entry.startsWith('-') ? entry.slice(1) : '-' + entry;
+    replace = false;
+  } else if (key === '%') {
+    entry = String(Number((n / 100).toPrecision(12)));
+    replace = false;
+  } else {
     if(op && (!replace || key==='=')){
       if(op==='÷' && !n){notify('Cannot divide by zero');replace=true;return;}
       const v={'+':left+n,'−':left-n,'×':left*n,'÷':left/n}[op];

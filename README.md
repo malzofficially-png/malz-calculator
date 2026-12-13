@@ -11,6 +11,7 @@ A keyboard-friendly calculator with reusable history.
 ## Features
 
 - Enter numbers using the keypad or keyboard.
+- Use ± before a number to start a negative operand. Changing sign keeps any typed decimal places.
 - Press Enter to evaluate, Esc to reset or Backspace to correct a digit.
 - Switch between light and dark themes. The browser remembers your choice.
 - Use the same tool on a phone, tablet or desktop.
@@ -32,6 +33,7 @@ Open [localhost](http://localhost:8000/) in a modern browser.
 ## Usage
 
 Enter numbers using the keypad or keyboard. Press Enter to evaluate, Esc to reset or Backspace to correct a digit. Select a saved result to reuse it. The last 30 results stay in this browser. Operations run left to right and percent divides the current entry by 100.
+- Use ± before a number to start a negative operand. Changing sign keeps any typed decimal places.
 
 ## Folder structure
 
@@ -41,11 +43,13 @@ Enter numbers using the keypad or keyboard. Press Enter to evaluate, Esc to rese
 | `css/` | Color themes, motion and responsive layout |
 | `js/` | Interactions and application logic |
 | `assets/` | Original SVG artwork, icon and banner |
-| `tests/` | Playwright browser checks |
+| `tests/` | Node.js unit tests and Playwright browser checks |
 | `.github/workflows/` | Tests and GitHub Pages deployment |
 | `screenshots/` | Generated during deployment by headless Chrome |
 
 ## Tests and deployment
+
+Run the unit tests with `node --test tests/*.test.cjs`. They use only Node.js.
 
 Install Node.js 22 and Google Chrome. From the project root, run
 
